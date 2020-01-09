@@ -56,14 +56,6 @@ Used by every character.
 
 Called when OnDamage fires.
 
-```prolog
-StoryEvent((CHARACTERGUID)_Char, "LeaderLib_OnDamage")
-
-CharacterCharacterEvent(_Target, _Source, "LeaderLib_OnDamage")
-
-CharacterItemEvent(_Target, _Source, "LeaderLib_OnDamage")
-```
-
 ##### Vars
 
 `ReceivedDamage.Source` `CHARACTER`
@@ -81,6 +73,32 @@ Percentage of damage done, relative to the hit character.
 `ReceivedDamage.ItemSource` `ITEM`
 
 The item source of the damage. Can be null.
+
+
+```prolog
+IF
+StoryEvent((CHARACTERGUID)_Char, "LeaderLib_OnDamage")
+AND
+GetVarObject(_Char, "ReceivedDamage.Source", (CHARACTERGUID)_Source)
+AND
+GetVarFixedString(_Char, "ReceivedDamage.DamageType", _DamageType)
+THEN
+CharacterStatusText(_Char, _DamageType);
+CharacterStatusText(_Source, "Damage Source!");
+```
+
+Other events if LeaderLib_Behavior_OnDamageEventsEnabled is set (global or on the character).
+```prolog
+IF
+CharacterCharacterEvent(_Target, _Source, "LeaderLib_OnDamage")
+THEN
+DB_NOOP(1);
+
+IF
+CharacterItemEvent(_Target, _Source, "LeaderLib_OnDamage")
+THEN
+DB_NOOP(1);
+```
 
 #### LeaderLib_AI_CharacterAiFetchSaveActionPointsCommand
 
