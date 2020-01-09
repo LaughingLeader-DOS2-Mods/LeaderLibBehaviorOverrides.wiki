@@ -1,3 +1,3 @@
-- [Home](Home.md)
-- [Flags](Flags.md)
-- [Overrides](Overrides.md)
+- [Home](Home)
+- [Flags](Flags)
+- [Overrides](Overrides)
