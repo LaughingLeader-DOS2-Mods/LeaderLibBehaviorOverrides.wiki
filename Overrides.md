@@ -1,34 +1,31 @@
-- [Script Overrides](#script-overrides)
-	- [Base.charScript](#basecharscript)
-		- [New Behavior Vars](#new-behavior-vars)
-		- [New Behavior Events](#new-behavior-events)
-	- [DefaultCharacter.charScript](#defaultcharactercharscript)
-		- [New Behavior Events](#new-behavior-events-1)
-			- [LeaderLib_OnDamage](#leaderlib_ondamage)
-				- [Vars](#vars)
-			- [LeaderLib_AI_CharacterAiFetchSaveActionPointsCommand](#leaderlib_ai_characteraifetchsaveactionpointscommand)
-				- [Vars](#vars-1)
-			- [LeaderLib_AI_CharacterAiFetchAttackCommand](#leaderlib_ai_characteraifetchattackcommand)
-				- [Vars](#vars-2)
-			- [LeaderLib_AI_CharacterAiFetchConsumeCommand](#leaderlib_ai_characteraifetchconsumecommand)
-				- [Vars](#vars-3)
-			- [LeaderLib_AI_CharacterAiFetchSkillCommand](#leaderlib_ai_characteraifetchskillcommand)
-				- [Vars](#vars-4)
-			- [LeaderLib_AI_CharacterAiFetchMoveSkillCommand](#leaderlib_ai_characteraifetchmoveskillcommand)
-				- [Vars](#vars-5)
-		- [Misc Events](#misc-events)
-			- [LeaderLib_GetSkipTurnEffect](#leaderlib_getskipturneffect)
-				- [Vars](#vars-6)
-	- [Player.charScript](#playercharscript)
-		- [New Global Vars](#new-global-vars)
+- [Base.charScript](#basecharscript)
+	- [New Behavior Vars](#new-behavior-vars)
+	- [New Behavior Events](#new-behavior-events)
+- [DefaultCharacter.charScript](#defaultcharactercharscript)
+	- [New Behavior Events](#new-behavior-events-1)
+		- [LeaderLib_OnDamage](#leaderlib_ondamage)
+			- [Vars](#vars)
+		- [LeaderLib_AI_CharacterAiFetchSaveActionPointsCommand](#leaderlib_ai_characteraifetchsaveactionpointscommand)
+			- [Vars](#vars-1)
+		- [LeaderLib_AI_CharacterAiFetchAttackCommand](#leaderlib_ai_characteraifetchattackcommand)
+			- [Vars](#vars-2)
+		- [LeaderLib_AI_CharacterAiFetchConsumeCommand](#leaderlib_ai_characteraifetchconsumecommand)
+			- [Vars](#vars-3)
+		- [LeaderLib_AI_CharacterAiFetchSkillCommand](#leaderlib_ai_characteraifetchskillcommand)
+			- [Vars](#vars-4)
+		- [LeaderLib_AI_CharacterAiFetchMoveSkillCommand](#leaderlib_ai_characteraifetchmoveskillcommand)
+			- [Vars](#vars-5)
+	- [Misc Events](#misc-events)
+		- [LeaderLib_GetSkipTurnEffect](#leaderlib_getskipturneffect)
+			- [Vars](#vars-6)
+- [Player.charScript](#playercharscript)
+	- [New Global Vars](#new-global-vars)
 
-# Script Overrides
-
-## Base.charScript
+# Base.charScript
 
 Inherited by every character (DefaultCharacter inherits this).
 
-### New Behavior Vars
+## New Behavior Vars
 
 `LeaderLib_CustomStatusAnimation` `FIXEDSTRING`
 
@@ -38,7 +35,7 @@ An animation to play if LeaderLib_CustomStatusAnimationEnabled is set.
 
 An animation to play if LeaderLib_CustomStillAnimationEnabled, instead of still.
 
-### New Behavior Events
+## New Behavior Events
 
 `LeaderLib_OnAttackOfOpportunity` `CharacterCharacter`
 
@@ -51,17 +48,17 @@ THEN
 DB_NOOP(1);
 ```
 
-## DefaultCharacter.charScript
+# DefaultCharacter.charScript
 
 Used by every character.
 
-### New Behavior Events
+## New Behavior Events
 
-#### LeaderLib_OnDamage
+### LeaderLib_OnDamage
 
 Called when OnDamage fires.
 
-##### Vars
+#### Vars
 
 `ReceivedDamage.Source` `CHARACTER`
 
@@ -105,11 +102,11 @@ THEN
 DB_NOOP(1);
 ```
 
-#### LeaderLib_AI_CharacterAiFetchSaveActionPointsCommand
+### LeaderLib_AI_CharacterAiFetchSaveActionPointsCommand
 
 Called when CharacterAiFetchSaveActionPointsCommand fires.
 
-##### Vars
+#### Vars
 
 `Combat_AI_Fallback.TargetPosition` `FLOAT3`
 
@@ -123,11 +120,11 @@ The position to stop at prematurely.
 
 The automated dialog to play when saving AP.
 
-#### LeaderLib_AI_CharacterAiFetchAttackCommand
+### LeaderLib_AI_CharacterAiFetchAttackCommand
 
 Called when CharacterAiFetchAttackCommand fires.
 
-##### Vars
+#### Vars
 
 `Combat_AI_Attack.TargetPosition` `FLOAT3`
 
@@ -145,22 +142,21 @@ The target character to attack.
 
 The target item to attack.
 
-#### LeaderLib_AI_CharacterAiFetchConsumeCommand
+### LeaderLib_AI_CharacterAiFetchConsumeCommand
 
 Called when CharacterAiFetchConsumeCommand fires.
 
-##### Vars
+#### Vars
 
 `Combat_AI_Consume.Item` `ITEM`
 
 The item to use.
 
-
-#### LeaderLib_AI_CharacterAiFetchSkillCommand
+### LeaderLib_AI_CharacterAiFetchSkillCommand
 
 Called when CharacterAiFetchSkillCommand fires.
 
-##### Vars
+#### Vars
 
 `Combat_AI_CastSkill.Skill` `SKILL`
 
@@ -198,11 +194,11 @@ The item to move to or use the skill on.
 
 The item use the skill on.
 
-#### LeaderLib_AI_CharacterAiFetchMoveSkillCommand
+### LeaderLib_AI_CharacterAiFetchMoveSkillCommand
 
 Called when CharacterAiFetchMoveSkillCommand fires.
 
-##### Vars
+#### Vars
 
 `Combat_AI_CastSkill.Skill` `SKILL`
 
@@ -216,11 +212,11 @@ The item the skill may be coming from.
 
 The position to use the skill on.
 
-### Misc Events
+## Misc Events
 
-#### LeaderLib_GetSkipTurnEffect
+### LeaderLib_GetSkipTurnEffect
 
-##### Vars
+#### Vars
 
 `LeaderLib_SkipTurnEffect.Effect` `STRING`
 
@@ -265,11 +261,11 @@ SetVarFixedString(_Npc, "Archetype", "ranger");
 SetStoryEvent(_Npc, "LeaderLib_SetArchetype");
 ```
 
-## Player.charScript
+# Player.charScript
 
 Used by every player character.
 
-### New Global Vars
+## New Global Vars
 
 `LeaderLib_CustomCCAnimation` `SKILL`
 
