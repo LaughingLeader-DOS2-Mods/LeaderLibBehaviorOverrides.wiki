@@ -44,7 +44,12 @@ An animation to play if LeaderLib_CustomStillAnimationEnabled, instead of still.
 
 Called when a character performs an Attack of Opportunity.
 
-> CharacterCharacterEvent(_Attacker, _Target, "LeaderLib_OnAttackOfOpportunity")
+```prolog
+IF
+CharacterCharacterEvent(_Attacker, _Target, "LeaderLib_OnAttackOfOpportunity")
+THEN
+DB_NOOP(1);
+```
 
 ## DefaultCharacter.charScript
 
