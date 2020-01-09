@@ -1,9 +1,6 @@
-- [Flags](#flags)
 - [Manual Flags](#manual-flags)
 - [Automatic Flags](#automatic-flags)
 - [Tags](#tags)
-
-# Flags
 
 # Manual Flags
 
