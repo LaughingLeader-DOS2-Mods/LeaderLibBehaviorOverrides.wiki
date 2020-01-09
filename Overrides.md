@@ -76,7 +76,6 @@ Percentage of damage done, relative to the hit character.
 
 The item source of the damage. Can be null.
 
-
 ```prolog
 IF
 StoryEvent((CHARACTERGUID)_Char, "LeaderLib_OnDamage")
@@ -141,6 +140,17 @@ The target character to attack.
 `Combat_AI_Attack.TargetItem` `ITEM`
 
 The target item to attack.
+
+```prolog
+IF
+StoryEvent((CHARACTERGUID)_Npc, "LeaderLib_AI_CharacterAiFetchAttackCommand")
+AND
+DB_MyMod_ForceAttackTarget(_Npc, _Target)
+AND
+ObjectIsCharacter((CHARACTERGUID)_Target, 1)
+THEN
+SetVarObject(_Npc, "Combat_AI_Attack.TargetCharacter", (CHARACTERGUID)_Target);
+```
 
 ### LeaderLib_AI_CharacterAiFetchConsumeCommand
 
