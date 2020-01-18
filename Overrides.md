@@ -80,7 +80,9 @@ The item source of the damage. Can be null.
 IF
 StoryEvent((CHARACTERGUID)_Char, "LeaderLib_OnDamage")
 AND
-GetVarObject(_Char, "ReceivedDamage.Source", (CHARACTERGUID)_Source)
+GetVarObject(_Char, "ReceivedDamage.Source", _Source)
+AND
+ObjectIsCharacter((CHARACTERGUID)_Source, 1)
 AND
 GetVarFixedString(_Char, "ReceivedDamage.DamageType", _DamageType)
 THEN
